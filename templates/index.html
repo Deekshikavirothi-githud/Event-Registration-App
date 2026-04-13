@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Available Events</h2>
+
+<div class="row">
+
+{% for event in events %}
+    <div class="col-md-4">
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ event.name }}</h5>
+                <p>
+    📅 {{ event.date }} <br>
+    📍 {{ event.location }} <br>
+    🎟️ Seats: {{ event.booked }}/{{ event.capacity }}
+</p>
+                <a href="/register_event/{{ event.id }}" class="btn btn-primary btn-sm">
+                    Register
+                </a>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

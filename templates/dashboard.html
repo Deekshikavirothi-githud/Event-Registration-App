@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Admin Dashboard 📊</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-light">
+            <h4>Total Users</h4>
+            <h2>{{ total_users }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-light">
+            <h4>Total Events</h4>
+            <h2>{{ total_events }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 bg-light">
+            <h4>Registrations</h4>
+            <h2>{{ total_registrations }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h3>Event Details</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Event</th>
+        <th>Capacity</th>
+        <th>Booked</th>
+        <th>Remaining</th>
+    </tr>
+
+    {% for event in events %}
+    <tr>
+        <td>{{ event.name }}</td>
+        <td>{{ event.capacity }}</td>
+        <td>{{ event.booked }}</td>
+        <td>{{ event.capacity - event.booked }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
